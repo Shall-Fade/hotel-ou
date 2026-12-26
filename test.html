@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Орлиный Утес — домики с видом на Эльбрус и горную реку · Терскол</title>
+<meta name="description" content="Отдельные домики с балконом и видом на Эльбрус и горную реку. 300 м до центра Терскола, 1–2 км до подъёмников. Сауна, звёзды, тишина.">
+<style>
+  :root{
+    --graphite:#1e2226;
+    --pine:#2c3e35;
+    --pine-2:#3f5748;
+    --wood:#b06a3b;
+    --wood-2:#c9834f;
+    --stone:#8d8778;
+    --snow:#f5f2ea;
+    --sand:#e6dfd1;
+    --line:rgba(30,34,38,.12);
+    --shadow:0 18px 50px rgba(30,34,38,.14);
+    --radius:18px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--graphite);
+    background:var(--snow);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:ui-serif,Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--wood);font-weight:600;
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px;
+    border:1px solid transparent;cursor:pointer;transition:.25s ease;
+    white-space:nowrap;
+  }
+  .btn--primary{background:var(--wood);color:#fff}
+  .btn--primary:hover{background:#9a5a30;transform:translateY(-1px)}
+  .btn--ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+  .btn--ghost:hover{background:rgba(255,255,255,.14)}
+  .btn--dark{background:var(--graphite);color:#fff}
+  .btn--dark:hover{background:#000}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    transition:background .3s ease, box-shadow .3s ease, padding .3s ease;
+    padding:18px 0;
+  }
+  header.scrolled{
+    background:rgba(245,242,234,.92);backdrop-filter:blur(10px);
+    box-shadow:0 1px 0 var(--line);padding:10px 0;
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .logo{display:flex;flex-direction:column;line-height:1.05}
+  .logo b{font-family:ui-serif,Georgia,serif;font-size:19px;letter-spacing:.02em;color:#fff;transition:color .3s}
+  .logo span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75);transition:color .3s}
+  header.scrolled .logo b{color:var(--graphite)}
+  header.scrolled .logo span{color:var(--stone)}
+  .nav-links{display:flex;gap:26px;font-size:14.5px}
+  .nav-links a{color:rgba(255,255,255,.9);transition:color .3s}
+  header.scrolled .nav-links a{color:var(--graphite)}
+  .nav-links a:hover{color:var(--wood-2)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  .nav-phone{font-size:14px;color:#fff;transition:color .3s}
+  header.scrolled .nav-phone{color:var(--graphite)}
+  header .btn--primary{padding:11px 18px;font-size:14px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    padding:140px 0 80px;overflow:hidden;color:#fff;
+  }
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23b9cbd9'/%3E%3Cstop offset='.55' stop-color='%23e8e3d7'/%3E%3Cstop offset='1' stop-color='%23f3eee4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23s)'/%3E%3Ccircle cx='1040' cy='250' r='70' fill='%23ffffff' opacity='.55'/%3E%3Cpath d='M0 560 L220 380 L390 500 L560 340 L740 520 L900 390 L1100 540 L1280 430 L1440 560 L1440 900 L0 900Z' fill='%2396a9b8' opacity='.72'/%3E%3Cpath d='M0 660 L240 500 L430 620 L640 470 L860 640 L1050 520 L1250 650 L1440 570 L1440 900 L0 900Z' fill='%234a5f52' opacity='.9'/%3E%3Cpath d='M0 780 L200 680 L400 780 L620 690 L840 790 L1060 710 L1280 800 L1440 750 L1440 900 L0 900Z' fill='%232c3e35'/%3E%3C/svg%3E");
+    background-size:cover;background-position:center;
+    transform:scale(1.06);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,rgba(20,26,24,.42) 0%,rgba(20,26,24,.18) 45%,rgba(20,26,24,.72) 100%);
+  }
+  .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;width:100%}
+  .hero h1{font-size:clamp(34px,4.6vw,58px);line-height:1.06;margin:16px 0 18px;text-shadow:0 2px 30px rgba(0,0,0,.3)}
+  .hero p.lead{font-size:clamp(16px,1.5vw,19px);max-width:520px;color:rgba(255,255,255,.92)}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .tag{
+    font-size:13px;padding:8px 14px;border-radius:999px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    backdrop-filter:blur(6px);
+  }
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+
+  /* booking card */
+  .book-card{
+    background:#fff;color:var(--graphite);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.5);
+  }
+  .book-card h3{font-size:20px;margin-bottom:4px}
+  .book-card .hint{font-size:13px;color:var(--stone);margin-bottom:18px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--stone);margin-bottom:6px}
+  .field input,.field select,.field textarea{
+    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
+    font-size:15px;font-family:inherit;background:#fbfaf7;color:var(--graphite);
+    transition:border-color .2s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--wood)}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .book-card .btn{width:100%;margin-top:6px}
+  .book-note{font-size:12px;color:var(--stone);margin-top:12px;text-align:center}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:96px 0}
+  .sec-head{max-width:720px;margin-bottom:48px}
+  .sec-head h2{font-size:clamp(28px,3.4vw,42px);line-height:1.12;margin:12px 0 14px}
+  .sec-head p{color:#4b5157;font-size:17px}
+
+  /* USP */
+  .usp{background:var(--snow)}
+  .usp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .usp-item{background:#fff;border-radius:var(--radius);padding:28px;border:1px solid var(--line)}
+  .usp-item .num{font-family:ui-serif,Georgia,serif;font-size:13px;color:var(--wood);letter-spacing:.1em}
+  .usp-item h3{font-size:19px;margin:12px 0 8px}
+  .usp-item p{font-size:14.5px;color:#5a6066}
+
+  /* Cottages */
+  .cottages{background:linear-gradient(180deg,#f5f2ea 0%,#efeae0 100%)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .card{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s ease, box-shadow .3s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .scene{height:210px;background-size:cover;background-position:center;position:relative}
+  .scene--mountains{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23cfdbe6'/%3E%3Cstop offset='.62' stop-color='%23ece6da'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23s)'/%3E%3Ccircle cx='610' cy='150' r='46' fill='%23ffffff' opacity='.5'/%3E%3Cpath d='M0 400 L150 250 L300 360 L470 210 L620 370 L800 270 L800 600 L0 600Z' fill='%2396a9b8' opacity='.75'/%3E%3Cpath d='M0 470 L200 350 L360 450 L540 330 L720 470 L800 430 L800 600 L0 600Z' fill='%234a5f52' opacity='.9'/%3E%3Cpath d='M0 545 L180 465 L340 545 L520 475 L700 555 L800 525 L800 600 L0 600Z' fill='%232c3e35'/%3E%3C/svg%3E")}
+  .scene--sunset{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e9b98a'/%3E%3Cstop offset='.55' stop-color='%23f0d6b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23s)'/%3E%3Ccircle cx='560' cy='230' r='54' fill='%23fff3d8' opacity='.85'/%3E%3Cpath d='M0 420 L170 270 L320 380 L490 240 L640 390 L800 300 L800 600 L0 600Z' fill='%23a98a6e' opacity='.8'/%3E%3Cpath d='M0 500 L210 380 L380 480 L560 360 L740 500 L800 460 L800 600 L0 600Z' fill='%235a4a3a' opacity='.92'/%3E%3Cpath d='M0 560 L190 490 L360 560 L540 500 L720 570 L800 545 L800 600 L0 600Z' fill='%232f2620'/%3E%3C/svg%3E")}
+  .scene--interior{background:radial-gradient(circle at 30% 25%,rgba(255,190,120,.4),transparent 55%),linear-gradient(160deg,#6b4a2f 0%,#3a2a1c 55%,#241a12 100%)}
+  .scene--sauna{background:radial-gradient(circle at 70% 20%,rgba(255,160,80,.35),transparent 55%),linear-gradient(160deg,#4a3324 0%,#2a1d14 60%,#1a120c 100%)}
+  .scene--forest{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23b7c9c4'/%3E%3Cstop offset='.6' stop-color='%23d9e0d2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23s)'/%3E%3Cpath d='M0 380 L120 300 L240 380 L360 290 L480 380 L600 300 L720 380 L800 340 L800 600 L0 600Z' fill='%235c7360' opacity='.85'/%3E%3Cpath d='M0 460 L140 390 L280 460 L420 390 L560 460 L700 400 L800 440 L800 600 L0 600Z' fill='%233f5648'/%3E%3Cpath d='M0 540 L160 490 L320 540 L480 490 L640 540 L800 500 L800 600 L0 600Z' fill='%232c3e35'/%3E%3C/svg%3E")}
+  .scene .badge{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.92);color:var(--graphite);font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px}
+  .card-body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card-body h3{font-size:22px}
+  .card-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--stone)}
+  .card-meta span{background:#f3efe6;padding:5px 10px;border-radius:8px}
+  .card-body p{font-size:14.5px;color:#5a6066;flex:1}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--line);margin-top:6px}
+  .price{font-family:ui-serif,Georgia,serif;font-size:20px}
+  .price small{font-family:inherit;font-size:12px;color:var(--stone)}
+
+  /* Split section */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .split .scene{height:420px;border-radius:var(--radius)}
+  .split h2{font-size:clamp(28px,3.2vw,40px);line-height:1.12;margin:12px 0 16px}
+  .split p{color:#4b5157;font-size:16.5px;margin-bottom:16px}
+  .list{list-style:none;display:flex;flex-direction:column;gap:10px;margin:8px 0 26px}
+  .list li{display:flex;gap:10px;font-size:15px;color:#3c4247}
+  .list li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--wood);margin-top:8px;flex:0 0 7px}
+
+  /* Activities */
+  .activities{background:var(--pine);color:#fff}
+  .activities .sec-head h2{color:#fff}
+  .activities .sec-head p{color:rgba(255,255,255,.78)}
+  .act-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .act{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:24px;transition:background .25s}
+  .act:hover{background:rgba(255,255,255,.11)}
+  .act h3{font-size:18px;margin-bottom:8px}
+  .act p{font-size:14px;color:rgba(255,255,255,.75)}
+  .act .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--wood-2);margin-bottom:10px;display:block}
+
+  /* Location */
+  .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .map-ph{
+    height:400px;border-radius:var(--radius);border:1px solid var(--line);
+    background:
+      radial-gradient(circle at 60% 40%,rgba(176,106,59,.18),transparent 45%),
+      repeating-linear-gradient(0deg,rgba(30,34,38,.05) 0 1px,transparent 1px 40px),
+      repeating-linear-gradient(90deg,rgba(30,34,38,.05) 0 1px,transparent 1px 40px),
+      #eeeae0;
+    position:relative;display:flex;align-items:center;justify-content:center;
+    font-size:14px;color:var(--stone);
+  }
+  .map-ph::before{content:"📍";font-size:34px;position:absolute;top:42%;left:58%}
+  .dist{list-style:none;display:flex;flex-direction:column;gap:12px;margin:18px 0 26px}
+  .dist li{display:flex;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:1px dashed var(--line);font-size:15px}
+  .dist li b{font-weight:600}
+
+  /* Reviews */
+  .reviews{background:linear-gradient(180deg,#efeae0 0%,#f5f2ea 100%)}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .rev{background:#fff;border-radius:var(--radius);padding:26px;border:1px solid var(--line)}
+  .rev .stars{color:var(--wood);font-size:14px;letter-spacing:2px;margin-bottom:12px}
+  .rev p{font-size:15px;color:#3c4247;margin-bottom:16px}
+  .rev .who{font-size:13px;color:var(--stone)}
+
+  /* Booking CTA */
+  .cta{background:var(--graphite);color:#fff;position:relative;overflow:hidden}
+  .cta .wrap{position:relative;z-index:2}
+  .cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .cta h2{font-size:clamp(28px,3.4vw,42px);line-height:1.12;margin:12px 0 16px;color:#fff}
+  .cta p{color:rgba(255,255,255,.78);font-size:16.5px}
+  .cta .book-card{box-shadow:0 30px 70px rgba(0,0,0,.4)}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--stone);margin-top:4px}
+  .consent input{margin-top:3px}
+  .consent a{color:var(--wood);text-decoration:underline}
+
+  /* Footer */
+  footer{background:#161a1d;color:rgba(255,255,255,.72);padding:64px 0 32px;font-size:14px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px}
+  footer .logo b{color:#fff}
+  footer .logo span{color:rgba(255,255,255,.5)}
+  footer h4{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;font-weight:600}
+  footer ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  footer a:hover{color:var(--wood-2)}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12.5px;color:rgba(255,255,255,.5)}
+
+  /* Mobile CTA bar */
+  .mobile-bar{
+    display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;
+    background:rgba(245,242,234,.96);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);padding:10px 16px;gap:10px;
+    align-items:center;justify-content:space-between;
+  }
+  .mobile-bar .price{font-size:16px}
+  .mobile-bar .price small{display:block;font-size:11px;color:var(--stone)}
+  .mobile-bar .btn{padding:12px 20px}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Responsive */
+  @media (max-width:1024px){
+    .hero-inner{grid-template-columns:1fr;gap:36px}
+    .hero{min-height:auto;padding:130px 0 70px}
+    .hero p.lead{max-width:none}
+    .usp-grid{grid-template-columns:repeat(2,1fr)}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .act-grid{grid-template-columns:repeat(2,1fr)}
+    .rev-grid{grid-template-columns:1fr}
+    .split,.loc-grid,.cta-grid{grid-template-columns:1fr;gap:36px}
+    .split .scene{height:320px}
+    .nav-links{display:none}
+  }
+  @media (max-width:640px){
+    section{padding:64px 0}
+    .wrap{padding:0 18px}
+    .usp-grid,.cards,.act-grid{grid-template-columns:1fr}
+    .field-row{grid-template-columns:1fr}
+    .nav-phone{display:none}
+    header .btn--primary{display:none}
+    .mobile-bar{display:flex}
+    body{padding-bottom:74px}
+    .hero{padding:110px 0 60px}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:28px}
+    .scroll-hint{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .scroll-hint{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#top" class="logo">
+      <b>ОРЛИНЫЙ УТЕС</b>
+      <span>Приэльбрусье · Терскол</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#cottages">Домики</a>
+      <a href="#sauna">Сауна</a>
+      <a href="#activities">Активности</a>
+      <a href="#location">Как добраться</a>
+      <a href="#reviews">Отзывы</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="tel:+70000000000" class="nav-phone">+7 (000) 000-00-00</a>
+      <a href="#booking" class="btn btn--primary">Забронировать</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow" style="color:#f0c9a4">Отдельные домики · 300 м до центра Терскола</span>
+      <h1>Домики с видом на Эльбрус и горную реку</h1>
+      <p class="lead">Приватность отдельного домика, балкон над рекой, сауна и звёзды над головой — и всего пара километров до подъёмников Чегета и Азау.</p>
+      <div class="hero-tags">
+        <span class="tag">Вид на Эльбрус</span>
+        <span class="tag">Отдельный домик</span>
+        <span class="tag">Сауна</span>
+        <span class="tag">1–2 км до трасс</span>
+      </div>
+    </div>
+
+    <!-- Booking widget -->
+    <div class="book-card" id="quick-book">
+      <h3>Найти свободный домик</h3>
+      <div class="hint">Календарь занятости и цены — онлайн</div>
+      <form id="quickForm">
+        <div class="field-row">
+          <div class="field">
+            <label for="q-in">Заезд</label>
+            <input type="date" id="q-in" required>
+          </div>
+          <div class="field">
+            <label for="q-out">Выезд</label>
+            <input type="date" id="q-out" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="q-guests">Гости</label>
+          <select id="q-guests">
+            <option>2 гостя</option>
+            <option>3–4 гостя</option>
+            <option>5–6 гостей</option>
+            <option>Больше 6</option>
+          </select>
+        </div>
+        <button class="btn btn--primary" type="submit">Показать свободные домики</button>
+        <div class="book-note">Без предоплаты на этом шаге · Ответ в течение 15 минут</div>
+      </form>
+    </div>
+  </div>
+  <div class="scroll-hint">Листайте вниз</div>
+</section>
+
+<!-- ============ USP ============ -->
+<section class="usp">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Почему к нам возвращаются</span>
+      <h2>Горы — рядом, город — не за стеной</h2>
+      <p>Мы в центре Терскола, но каждый домик стоит отдельно: соседей за стеной нет, а вид из окна — свой.</p>
+    </div>
+    <div class="usp-grid">
+      <div class="usp-item reveal">
+        <div class="num">01</div>
+        <h3>Вид на Эльбрус и реку</h3>
+        <p>Балконы и террасы развёрнуты в сторону гор и горной реки — закат и звёзды видны прямо с крыльца.</p>
+      </div>
+      <div class="usp-item reveal">
+        <div class="num">02</div>
+        <h3>300 м до центра</h3>
+        <p>Кафе, прокат, магазин и аптека — в пяти минутах пешком. Не нужно садиться в машину ради ужина.</p>
+      </div>
+      <div class="usp-item reveal">
+        <div class="num">03</div>
+        <h3>Отдельные домики</h3>
+        <p>Не номера в общем корпусе: своя входная дверь, балкон или терраса, тишина и приватность.</p>
+      </div>
+      <div class="usp-item reveal">
+        <div class="num">04</div>
+        <h3>Сауна и звёзды</h3>
+        <p>После склона — сауна, вечером — небо без городской подсветки. Территория огорожена и ухожена.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COTTAGES ============ -->
+<section class="cottages" id="cottages">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Домики</span>
+      <h2>Выберите свой сценарий</h2>
+      <p>Каждый домик — отдельное строение с балконом или террасой. Цены зависят от сезона и дня недели.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="scene scene--mountains"><span class="badge">Для двоих</span></div>
+        <div class="card-body">
+          <h3>«Орлиный»</h3>
+          <div class="card-meta"><span>2 гостя</span><span>28 м²</span><span>Балкон</span></div>
+          <p>Компактный домик для пары: большая кровать, панорамный балкон с видом на Эльбрус, всё необходимое для романтического уикенда.</p>
+          <div class="card-foot">
+            <div class="price">от 6 500 ₽ <small>/ ночь</small></div>
+            <a href="#booking" class="btn btn--dark" style="padding:10px 16px;font-size:14px">Забронировать</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="scene scene--sunset"><span class="badge">Хит</span></div>
+        <div class="card-body">
+          <h3>«Утес»</h3>
+          <div class="card-meta"><span>4 гостя</span><span>45 м²</span><span>Терраса</span><span>Кухня</span></div>
+          <p>Домик для семьи или друзей: терраса над рекой, полноценная кухня, две спальни и место для вечерних посиделок.</p>
+          <div class="card-foot">
+            <div class="price">от 9 800 ₽ <small>/ ночь</small></div>
+            <a href="#booking" class="btn btn--dark" style="padding:10px 16px;font-size:14px">Забронировать</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="scene scene--forest"><span class="badge">Для компании</span></div>
+        <div class="card-body">
+          <h3>«Семейный»</h3>
+          <div class="card-meta"><span>6 гостей</span><span>62 м²</span><span>2 спальни</span><span>Терраса</span></div>
+          <p>Просторный домик для большой семьи или компании: две спальни, гостиная с камином, терраса и выход к реке.</p>
+          <div class="card-foot">
+            <div class="price">от 13 500 ₽ <small>/ ночь</small></div>
+            <a href="#booking" class="btn btn--dark" style="padding:10px 16px;font-size:14px">Забронировать</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SAUNA ============ -->
+<section id="sauna">
+  <div class="wrap split">
+    <div class="scene scene--sauna reveal" style="border-radius:var(--radius)"></div>
+    <div class="reveal">
+      <span class="eyebrow">После склона</span>
+      <h2>Сауна, тишина и звёзды над Приэльбрусьем</h2>
+      <p>Вечер в горах — это не только ужин. Это жар сауны после дня на трассе, прохладный воздух на террасе и небо, в котором видно всё.</p>
+      <ul class="list">
+        <li>Сауна на дровах — по предварительной записи</li>
+        <li>Терраса с видом на реку и горы</li>
+        <li>Место для наблюдения за звёздами</li>
+        <li>Полотенца и всё необходимое — включено</li>
+      </ul>
+      <a href="#booking" class="btn btn--primary">Забронировать с сауной</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACTIVITIES ============ -->
+<section class="activities" id="activities">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" style="color:#f0c9a4">Чем заняться</span>
+      <h2>Горы, которые не нужно искать далеко</h2>
+      <p>Всё главное — в радиусе 15 минут от домика. Мы подскажем маршрут и подберём гида.</p>
+    </div>
+    <div class="act-grid">
+      <div class="act reveal"><span class="k">1–2 км</span><h3>Чегет и Азау</h3><p>Подъёмники и трассы для горных лыж и сноуборда. Парковка — на территории комплекса.</p></div>
+      <div class="act reveal"><span class="k">Лето</span><h3>Треккинг</h3><p>Маршруты к водопаду Девичьи косы, обсерватории и леднику. Гид — по запросу.</p></div>
+      <div class="act reveal"><span class="k">Круглый год</span><h3>Джип-туры</h3><p>Выезды к перевалам и высокогорным озёрам. Организуем трансфер и сопровождение.</p></div>
+      <div class="act reveal"><span class="k">Вечер</span><h3>Звёздное небо</h3><p>Обсерватория и просто тёмное небо над головой — одно из главных впечатлений поездки.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCATION ============ -->
+<section id="location">
+  <div class="wrap loc-grid">
+    <div class="reveal">
+      <span class="eyebrow">Как добраться</span>
+      <h2>Терскол, в 300 метрах от центра</h2>
+      <p>Комплекс находится в посёлке Терскол — в сердце Приэльбрусья. Дорога асфальтированная до самого посёлка, последние метры — по территории комплекса.</p>
+      <ul class="dist">
+        <li><span>Центр Терскола (кафе, прокат, магазин)</span><b>300 м</b></li>
+        <li><span>Подъёмники Чегета</span><b>~1,5 км</b></li>
+        <li><span>Поляна Азау</span><b>~2 км</b></li>
+        <li><span>Аэропорт Минеральные Воды</span><b>~180 км</b></li>
+      </ul>
+      <a href="#booking" class="btn btn--primary">Забронировать домик</a>
+    </div>
+    <div class="map-ph reveal">Здесь будет карта с меткой комплекса</div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Отзывы гостей</span>
+      <h2>Что говорят те, кто уже приезжал</h2>
+    </div>
+    <div class="rev-grid">
+      <div class="rev reveal">
+        <div class="stars">★★★★★</div>
+        <p>«Красивый вид на горы и горную речку. Домик отдельный, тихо, до центра — пять минут пешком. Возвращаемся второй раз».</p>
+        <div class="who">Анна, Москва · февраль</div>
+      </div>
+      <div class="rev reveal">
+        <div class="stars">★★★★★</div>
+        <p>«После склона — сауна, вечером звёзды. Очень удобно, что подъёмники рядом, а машину оставляли на территории».</p>
+        <div class="who">Дмитрий, Санкт-Петербург · январь</div>
+      </div>
+      <div class="rev reveal">
+        <div class="stars">★★★★★</div>
+        <p>«Ездили семьёй с детьми: отдельный домик, терраса, кухня. Всё необходимое есть, персонал на связи».</p>
+        <div class="who">Мария, Ростов-на-Дону · июль</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING CTA ============ -->
+<section class="cta" id="booking">
+  <div class="wrap cta-grid">
+    <div class="reveal">
+      <span class="eyebrow" style="color:#f0c9a4">Бронирование</span>
+      <h2>Оставьте заявку — подберём домик под ваши даты</h2>
+      <p>Ответим в течение 15 минут в рабочее время, подтвердим availability и пришлём варианты оплаты. Без предоплаты на этом шаге.</p>
+    </div>
+    <div class="book-card reveal">
+      <h3>Заявка на бронирование</h3>
+      <div class="hint">Все поля обязательны</div>
+      <form id="mainForm">
+        <div class="field-row">
+          <div class="field">
+            <label for="m-name">Имя</label>
+            <input type="text" id="m-name" placeholder="Как к вам обращаться" required>
+          </div>
+          <div class="field">
+            <label for="m-phone">Телефон</label>
+            <input type="tel" id="m-phone" placeholder="+7 (___) ___-__-__" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="m-in">Заезд</label>
+            <input type="date" id="m-in" required>
+          </div>
+          <div class="field">
+            <label for="m-out">Выезд</label>
+            <input type="date" id="m-out" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="m-guests">Гости и пожелания</label>
+          <textarea id="m-guests" rows="2" placeholder="2 взрослых, нужна сауна, приезжаем на машине"></textarea>
+        </div>
+        <label class="consent">
+          <input type="checkbox" required>
+          <span>Согласен на обработку персональных данных в соответствии с <a href="#">политикой конфиденциальности</a> и <a href="#">согласием на обработку ПДн</a>.</span>
+        </label>
+        <button class="btn btn--primary" type="submit" style="margin-top:14px">Отправить заявку</button>
+        <div class="book-note">Нажимая кнопку, вы соглашаетесь с условиями обработки данных</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo" style="margin-bottom:14px">
+          <b>ОРЛИНЫЙ УТЕС</b>
+          <span>Приэльбрусье · Терскол</span>
+        </a>
+        <p style="max-width:280px;margin-top:12px;color:rgba(255,255,255,.6)">Отдельные домики с видом на Эльбрус и горную реку. Сауна, тишина и 300 метров до центра Терскола.</p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="#cottages">Домики</a></li>
+          <li><a href="#sauna">Сауна</a></li>
+          <li><a href="#activities">Активности</a></li>
+          <li><a href="#location">Как добраться</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="tel:+70000000000">+7 (000) 000-00-00</a></li>
+          <li><a href="mailto:hello@example.ru">hello@example.ru</a></li>
+          <li>Терскол, Приэльбрусье</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Документы</h4>
+        <ul>
+          <li><a href="#">Политика обработки ПДн</a></li>
+          <li><a href="#">Согласие на обработку ПДн</a></li>
+          <li><a href="#">Правила бронирования</a></li>
+          <li><a href="#">Договор оферты</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 «Орлиный Утес». Все права защищены.</span>
+      <span>ИП / ООО · ИНН 000000000000 · ОГРН 0000000000000</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MOBILE BAR ============ -->
+<div class="mobile-bar">
+  <div class="price">от 6 500 ₽<small>за ночь</small></div>
+  <a href="#booking" class="btn btn--primary">Забронировать</a>
+</div>
+
+<script>
+  // Header scroll state
+  const header = document.getElementById('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Forms (демо-обработка)
+  const handle = (form, msg) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]');
+      const original = btn.textContent;
+      btn.textContent = 'Отправляем…';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = msg;
+        setTimeout(() => { btn.textContent = original; btn.disabled = false; form.reset(); }, 2200);
+      }, 700);
+    });
+  };
+  handle(document.getElementById('quickForm'), 'Готово! Мы на связи');
+  handle(document.getElementById('mainForm'), 'Заявка отправлена ✓');
+
+  // Минимальные даты
+  const today = new Date().toISOString().split('T')[0];
+  ['q-in','m-in'].forEach(id => document.getElementById(id).min = today);
+  ['q-out','m-out'].forEach(id => document.getElementById(id).min = today);
+</script>
+</body>
+</html>
