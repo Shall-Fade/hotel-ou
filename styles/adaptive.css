@@ -1,0 +1,24 @@
+/* Tablet BEGIN */
+@media screen and (max-width: 990px) {
+  .wrapper {
+    padding: 0 20px;
+  }
+
+  .mob-menu {
+    display: block;
+  }
+
+  .header__nav,
+  .header__group {
+    display: none;
+  }
+}
+/* Tablet END */
+
+/* Mobile BEGIN */
+@media screen and (max-width: 620px) {
+  .wrapper {
+    padding: 0 15px;
+  }
+}
+/* Mobile END */

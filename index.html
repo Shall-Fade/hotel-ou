@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
     <link rel="stylesheet" href="./styles/style.css" />
     <link rel="stylesheet" href="./styles/adaptive.css" />
     <title>Главная</title>
@@ -10,9 +11,11 @@
   <body>
     <header class="header">
       <div class="wrapper">
+        <!-- Logo -->
         <a href="#" class="header__logo">
           <img src="./images/logo.svg" alt="Logo" />
         </a>
+        <!-- Navigation -->
         <nav class="header__nav">
           <ul class="header__nav-list">
             <li>
@@ -32,6 +35,7 @@
             </li>
           </ul>
         </nav>
+        <!-- Buttons -->
         <div class="header__group">
           <a class="header__group-phone" href="tel:+79999999999">
             <svg
@@ -50,6 +54,44 @@
           </a>
           <a class="button button--primary" href="#">Забронировать</a>
         </div>
+        <!-- Mobile Menu -->
+         <div class="mob-menu">
+          <button class="mob-menu__btn button" type="button">
+             Меню
+             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2.66699 12H13.3337" stroke-linecap="round" stroke="white"/>
+            <path d="M2.66699 8H13.3337" stroke-linecap="round" stroke="white"/>
+            <path d="M2.66699 4H13.3337" stroke-linecap="round" stroke="white"/>
+            </svg>
+          </button>
+          <div class="mob-menu__block">
+            <div class="wrapper">
+              <nav class="mob-menu__nav">
+                <ul class="mob-menu__nav-list">
+                  <li>
+                    <a href="#">Терскол</a>
+                  </li>
+                  <li>
+                    <a href="#">Кенделен</a>
+                  </li>
+                  <li>
+                    <a href="#">Галерея</a>
+                  </li>
+                  <li>
+                    <a href="#">Отзывы</a>
+                  </li>
+                  <li>
+                    <a href="#">Контакты</a>
+                  </li>
+                </ul>
+              </nav>
+              <a class="button button--primary" href="#">Забронировать</a>
+              <a class="mob-menu__phone" href="#">
+                +7 (999) 999-99-99
+              </a>
+            </div>
+          </div>
+         </div>
       </div>
     </header>
     <main>
@@ -638,5 +680,9 @@
         </div>
       </footer>
     </main>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="./js/main.js"></script>
+    <script src="./js/slider.js"></script>
   </body>
 </html>

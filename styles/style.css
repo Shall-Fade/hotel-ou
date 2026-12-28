@@ -29,64 +29,64 @@
 @font-face {
   font-family: "Lora";
   src:
-    url("/fonts/Lora-SemiBold.woff2") format("woff2"),
-    url("/fonts/Lora-SemiBold.woff") format("woff");
+    url("./../fonts/Lora-SemiBold.woff2") format("woff2"),
+    url("./../fonts/Lora-SemiBold.woff") format("woff");
   font-weight: 600;
 }
 
 @font-face {
   font-family: "Source Sans 3";
   src:
-    url("/fonts/SourceSans3-ExtraLight.woff2") format("woff2"),
-    url("/fonts/SourceSans3-ExtraLight.woff") format("woff");
+    url("./../fonts/SourceSans3-ExtraLight.woff2") format("woff2"),
+    url("./../fonts/SourceSans3-ExtraLight.woff") format("woff");
   font-weight: 200;
 }
 
 @font-face {
   font-family: "Source Sans 3";
   src:
-    url("/fonts/SourceSans3-Light.woff2") format("woff2"),
-    url("/fonts/SourceSans3-Light.woff") format("woff");
+    url("./../fonts/SourceSans3-Light.woff2") format("woff2"),
+    url("./../fonts/SourceSans3-Light.woff") format("woff");
   font-weight: 300;
 }
 
 @font-face {
   font-family: "Source Sans 3";
   src:
-    url("/fonts/SourceSans3-Regular.woff2") format("woff2"),
-    url("/fonts/SourceSans3-Regular.woff") format("woff");
+    url("./../fonts/SourceSans3-Regular.woff2") format("woff2"),
+    url("./../fonts/SourceSans3-Regular.woff") format("woff");
   font-weight: 400;
 }
 
 @font-face {
   font-family: "Source Sans 3";
   src:
-    url("/fonts/SourceSans3-Medium.woff2") format("woff2"),
-    url("/fonts/SourceSans3-Medium.woff") format("woff");
+    url("./../fonts/SourceSans3-Medium.woff2") format("woff2"),
+    url("./../fonts/SourceSans3-Medium.woff") format("woff");
   font-weight: 500;
 }
 
 @font-face {
   font-family: "Source Sans 3";
   src:
-    url("/fonts/SourceSans3-SemiBold.woff2") format("woff2"),
-    url("/fonts/SourceSans3-SemiBold.woff") format("woff");
+    url("./../fonts/SourceSans3-SemiBold.woff2") format("woff2"),
+    url("./../fonts/SourceSans3-SemiBold.woff") format("woff");
   font-weight: 600;
 }
 
 @font-face {
   font-family: "Source Sans 3";
   src:
-    url("/fonts/SourceSans3-Bold.woff2") format("woff2"),
-    url("/fonts/SourceSans3-Bold.woff") format("woff");
+    url("./../fonts/SourceSans3-Bold.woff2") format("woff2"),
+    url("./../fonts/SourceSans3-Bold.woff") format("woff");
   font-weight: 700;
 }
 
 @font-face {
   font-family: "Source Sans 3";
   src:
-    url("/fonts/SourceSans3-ExtraBold.woff2") format("woff2"),
-    url("/fonts/SourceSans3-ExtraBold.woff") format("woff");
+    url("./../fonts/SourceSans3-ExtraBold.woff2") format("woff2"),
+    url("./../fonts/SourceSans3-ExtraBold.woff") format("woff");
   font-weight: 800;
 }
 /* Fonts END */
@@ -275,9 +275,60 @@ textarea {
   background: rgba(245, 242, 234, 0.7);
   backdrop-filter: blur(20px);
   padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Цвета элементов при прокрутке */
+.header--scrolled .header__nav-list {
+  background-color: transparent;
+  backdrop-filter: none;
+}
+
+.header--scrolled .header__nav-list a {
+  color: var(--color-text-main);
+  font-weight: 500;
+}
+
+.header--scrolled .header__nav-list a:hover {
+  color: var(--color-accent);
+}
+
+.header--scrolled .header__group-phone {
+  color: var(--color-text-main);
+}
+
+.header--scrolled .header__group-phone svg path {
+  fill: currentColor;
+}
+
+.header--scrolled .mob-menu__btn {
+  color: var(--color-text-main);
+  background-color: rgba(30, 34, 38, 0.05);
+}
+
+.header--scrolled .mob-menu__btn svg path {
+  stroke: var(--color-text-main);
+}
+
+/* Плавные переходы для этих элементов */
+.header__group-phone {
+  transition: color 0.3s ease;
+}
+
+.header__group-phone svg path {
+  transition: fill 0.3s ease;
+}
+
+.mob-menu__btn {
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.mob-menu__btn svg path {
+  transition: stroke 0.3s ease;
 }
 
 .header .wrapper {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -318,6 +369,77 @@ textarea {
   gap: 5px;
   color: #ffffff;
   font-weight: 600;
+}
+
+.mob-menu {
+  display: none;
+}
+
+.mob-menu__btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 17px;
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 50px;
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.mob-menu__block {
+  /* display: none; */
+  background-color: #ffffff;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  padding: 24px 0;
+  margin-top: 24px;
+}
+
+.mob-menu__block .wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.mob-menu__nav {
+  width: 100%;
+}
+
+.mob-menu__nav-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.mob-menu__nav-list a {
+  display: block;
+  font-size: 16px;
+  line-height: 23px;
+  font-weight: 500;
+  color: var(--color-text-main);
+  transition: .2s;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--color-border);
+  width: 100%;
+}
+
+.mob-menu__nav-list a:hover {
+  color: var(--color-accent);
+}
+
+.mob-menu__phone {
+  font-size: 16px;
+  line-height: 23px;
+  font-weight: 600;
+  color: var(--color-text-main);
+  transition: .2s
+}
+
+.mob-menu__phone:hover {
+  color: var(--color-accent);
 }
 
 .footer {
