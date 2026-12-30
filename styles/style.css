@@ -266,7 +266,7 @@ textarea {
   inset: 0 0 auto 0;
   z-index: 50;
   transition:
-    background 0.3s ease,
+    background-color 0.3s ease,
     box-shadow 0.3s ease,
     padding 0.3s ease;
 }
@@ -278,39 +278,51 @@ textarea {
   border-bottom: 1px solid var(--color-border);
 }
 
+.header--opened {
+  background: #ffffff;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
 /* Цвета элементов при прокрутке */
-.header--scrolled .header__nav-list {
+.header--scrolled .header__nav-list,
+.header--opened .header__nav-list {
   background-color: transparent;
   backdrop-filter: none;
 }
 
-.header--scrolled .header__nav-list a {
+.header--scrolled .header__nav-list a,
+.header--opened .header__nav-list a {
   color: var(--color-text-main);
   font-weight: 500;
 }
 
-.header--scrolled .header__nav-list a:hover {
+.header--scrolled .header__nav-list a:hover,
+.header--opened .header__nav-list a:hover {
   color: var(--color-accent);
 }
 
-.header--scrolled .header__group-phone {
+.header--scrolled .header__group-phone,
+.header--opened .header__group-phone {
   color: var(--color-text-main);
 }
 
-.header--scrolled .header__group-phone svg path {
+.header--scrolled .header__group-phone svg path,
+.header--opened .header__group-phone svg path {
   fill: currentColor;
 }
 
-.header--scrolled .mob-menu__btn {
+.header--scrolled .mob-menu__btn,
+.header--opened .mob-menu__btn {
   color: var(--color-text-main);
   background-color: rgba(30, 34, 38, 0.05);
 }
 
-.header--scrolled .mob-menu__btn svg path {
+.header--scrolled .mob-menu__btn svg path,
+.header--opened .mob-menu__btn svg path {
   stroke: var(--color-text-main);
 }
 
-/* Плавные переходы для этих элементов */
 .header__group-phone {
   transition: color 0.3s ease;
 }
@@ -320,7 +332,9 @@ textarea {
 }
 
 .mob-menu__btn {
-  transition: color 0.3s ease, background-color 0.3s ease;
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease;
 }
 
 .mob-menu__btn svg path {
@@ -388,7 +402,7 @@ textarea {
 }
 
 .mob-menu__block {
-  /* display: none; */
+  display: none;
   background-color: #ffffff;
   position: absolute;
   left: 0;
@@ -421,7 +435,7 @@ textarea {
   line-height: 23px;
   font-weight: 500;
   color: var(--color-text-main);
-  transition: .2s;
+  transition: 0.2s;
   padding: 12px 4px;
   border-bottom: 1px solid var(--color-border);
   width: 100%;
@@ -436,7 +450,7 @@ textarea {
   line-height: 23px;
   font-weight: 600;
   color: var(--color-text-main);
-  transition: .2s
+  transition: 0.2s;
 }
 
 .mob-menu__phone:hover {
@@ -664,7 +678,7 @@ textarea {
   line-height: 20px;
   font-weight: 500;
   color: var(--color-text-main);
-  transition: .2s;
+  transition: 0.2s;
 }
 
 .footer__up-btn:hover {
@@ -675,7 +689,7 @@ textarea {
   display: flex;
   align-items: center;
   gap: 8px;
-  transition: .2s;
+  transition: 0.2s;
 }
 
 .footer__studio:hover .footer__studio-group span:last-child {
@@ -700,7 +714,7 @@ textarea {
   line-height: 15px;
   font-weight: 300;
   color: var(--color-text-main);
-  transition: .2s;
+  transition: 0.2s;
 }
 
 .footer__studio-group span:last-child strong {
@@ -965,11 +979,12 @@ textarea {
 }
 
 .faq__img {
+  position: sticky;
+  top: 90px;
   grid-column: span 4;
   object-fit: cover;
   aspect-ratio: 4 / 4;
   width: 100%;
-  height: 100%;
   border-radius: 12px;
 }
 
@@ -983,10 +998,12 @@ textarea {
 .faq__item {
   display: flex;
   flex-direction: column;
-  gap: 10px;
   background-color: var(--color-bg-card);
-  padding: 24px;
   border-radius: 12px;
+}
+
+.faq__item--opened .faq__icon svg {
+  transform: rotate(45deg);
 }
 
 .faq__group {
@@ -995,6 +1012,22 @@ textarea {
   align-items: center;
   gap: 24px;
   cursor: pointer;
+  padding: 16px 24px;
+}
+
+.faq__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 50px;
+  background-color: rgba(176, 106, 59, 0.12);
+}
+
+.faq__icon svg {
+  transition: 0.3s;
+  width: 18px;
+  height: 18px;
 }
 
 .faq__title {
@@ -1004,5 +1037,6 @@ textarea {
 
 .faq__text {
   display: none;
+  padding: 0 24px 24px 24px;
 }
 /* FAQ Section END */
